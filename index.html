@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ponto Web — Controle de Horas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0b1220;
+      --panel:#0f1b33;
+      --panel2:#0e1930;
+      --card:#101f3b;
+      --muted:#91a4c7;
+      --text:#e9f0ff;
+      --accent:#5eead4;
+      --accent2:#60a5fa;
+      --danger:#fb7185;
+      --warn:#fbbf24;
+      --ok:#34d399;
+      --line:rgba(255,255,255,.08);
+      --shadow: 0 16px 40px rgba(0,0,0,.45);
+      --radius:18px;
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 700px at 10% 10%, rgba(96,165,250,.18), transparent 60%),
+                  radial-gradient(900px 600px at 90% 20%, rgba(94,234,212,.14), transparent 55%),
+                  radial-gradient(900px 700px at 30% 95%, rgba(251,113,133,.10), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      min-height:100vh;
+      padding:24px;
+    }
+    .wrap{ max-width:1100px; margin:0 auto; }
+    header{
+      display:flex; gap:14px; align-items:flex-start; justify-content:space-between;
+      margin-bottom:18px;
+    }
+    .title{
+      display:flex; flex-direction:column; gap:6px;
+    }
+    .title h1{
+      margin:0;
+      font-size:22px;
+      letter-spacing:.2px;
+    }
+    .title p{ margin:0; color:var(--muted); font-size:13px; }
+    .pill{
+      display:inline-flex; gap:8px; align-items:center;
+      background:rgba(255,255,255,.06);
+      border:1px solid var(--line);
+      padding:10px 12px;
+      border-radius:999px;
+      box-shadow:0 10px 24px rgba(0,0,0,.25);
+      font-size:12px;
+      color:var(--muted);
+      white-space:nowrap;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:16px;
+    }
+    @media (max-width: 980px){
+      .grid{ grid-template-columns:1fr; }
+      header{ flex-direction:column; }
+      .pill{ width:fit-content; }
+    }
+    .panel{
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .panel .hd{
+      padding:16px 18px;
+      border-bottom:1px solid var(--line);
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      background:rgba(0,0,0,.15);
+    }
+    .hd h2{
+      margin:0; font-size:14px; letter-spacing:.3px;
+      display:flex; align-items:center; gap:10px;
+    }
+    .badge{
+      font-size:11px; color:var(--text);
+      background:rgba(94,234,212,.14);
+      border:1px solid rgba(94,234,212,.25);
+      padding:4px 8px; border-radius:999px;
+    }
+    .bd{ padding:16px 18px 18px; }
+    .row{ display:flex; gap:12px; flex-wrap:wrap; }
+    .kpi{
+      flex:1 1 210px;
+      padding:14px 14px;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background:rgba(16,31,59,.7);
+    }
+    .kpi .label{ color:var(--muted); font-size:12px; margin-bottom:6px; }
+    .kpi .value{ font-size:20px; font-weight:700; letter-spacing:.2px; }
+    .kpi .sub{ margin-top:8px; font-size:12px; color:var(--muted); }
+    .value.good{ color:var(--ok); }
+    .value.bad{ color:var(--danger); }
+    .value.warn{ color:var(--warn); }
+
+    .actions{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+      margin-top:12px;
+    }
+    @media (max-width:520px){ .actions{ grid-template-columns:1fr; } }
+
+    button, input, select, textarea{
+      font-family:inherit;
+      color:inherit;
+    }
+    .btn{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.06);
+      padding:12px 12px;
+      border-radius:14px;
+      cursor:pointer;
+      transition:.15s transform, .15s background, .15s border-color;
+      display:flex; align-items:center; justify-content:center; gap:10px;
+      font-weight:600;
+    }
+    .btn:hover{ transform: translateY(-1px); border-color: rgba(255,255,255,.14); background:rgba(255,255,255,.08); }
+    .btn:active{ transform: translateY(0px); }
+    .btn.primary{
+      border-color: rgba(94,234,212,.28);
+      background: rgba(94,234,212,.12);
+    }
+    .btn.danger{
+      border-color: rgba(251,113,133,.30);
+      background: rgba(251,113,133,.12);
+    }
+    .btn.small{ padding:8px 10px; border-radius:12px; font-size:12px; }
+
+    .form{
+      margin-top:14px;
+      border-top:1px dashed rgba(255,255,255,.12);
+      padding-top:14px;
+      display:grid; gap:10px;
+    }
+    .field{
+      display:grid;
+      gap:6px;
+    }
+    .field label{ font-size:12px; color:var(--muted); }
+    .field input, .field select, .field textarea{
+      background:rgba(0,0,0,.18);
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:11px 12px;
+      outline:none;
+    }
+    .field textarea{ resize:vertical; min-height:72px; }
+    .twocol{
+      display:grid; grid-template-columns:1fr 1fr; gap:10px;
+    }
+    @media (max-width:520px){ .twocol{ grid-template-columns:1fr; } }
+
+    .table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0 10px;
+    }
+    .table th{
+      text-align:left;
+      font-size:12px; color:var(--muted);
+      font-weight:600;
+      padding:0 10px 8px;
+    }
+    .tr{
+      background:rgba(16,31,59,.62);
+      border:1px solid var(--line);
+      border-radius:14px;
+      overflow:hidden;
+    }
+    .tr td{
+      padding:12px 10px;
+      border-top:1px solid rgba(255,255,255,.0);
+      vertical-align:top;
+      font-size:13px;
+    }
+    .tr td:first-child{ padding-left:14px; }
+    .tr td:last-child{ padding-right:14px; }
+    .chip{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.05);
+      color:var(--text);
+      white-space:nowrap;
+    }
+    .chip.work{ border-color: rgba(52,211,153,.26); background: rgba(52,211,153,.10); }
+    .chip.just{ border-color: rgba(251,191,36,.26); background: rgba(251,191,36,.10); }
+    .chip.neg{ border-color: rgba(251,113,133,.30); background: rgba(251,113,133,.12); }
+
+    .muted{ color:var(--muted); }
+    .right{
+      display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;
+    }
+    .filters{
+      display:grid; gap:10px;
+    }
+    .hint{
+      margin-top:8px; font-size:12px; color:var(--muted);
+      line-height:1.4;
+    }
+    .footerActions{
+      display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;
+    }
+    .toast{
+      position:fixed; left:50%; bottom:18px; transform:translateX(-50%);
+      background:rgba(0,0,0,.55);
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow:0 20px 60px rgba(0,0,0,.55);
+      padding:12px 14px;
+      border-radius:14px;
+      color:var(--text);
+      font-size:13px;
+      display:none;
+      max-width: min(720px, calc(100vw - 24px));
+    }
+    .toast.show{ display:block; }
+    .mono{ font-variant-numeric: tabular-nums; }
+
+    /* MODAIS */
+    dialog {
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--text);
+      padding: 18px 20px;
+      max-width: 420px;
+      box-shadow: var(--shadow);
+    }
+    dialog::backdrop {
+      background: rgba(0, 0, 0, .65);
+    }
+    .dialog-title {
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+    .dialog-actions {
+      margin-top: 16px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .dialog-small {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .dialog-input {
+      width: 100%;
+      margin-top: 6px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,.25);
+      color: inherit;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <!-- Modais -->
+    <dialog id="dlgBoasVindas">
+      <h2 class="dialog-title">Bem-vindo ao Ponto Web</h2>
+      <p class="dialog-small">
+        Obrigado por escolher o sistema Ponto Web para controlar suas horas.
+        Seu apoio é muito importante para a continuidade do desenvolvimento. 🙌
+      </p>
+      <div class="dialog-actions">
+        <button class="btn small primary" id="btnFecharBoasVindas">OK, vamos começar</button>
+      </div>
+    </dialog>
+
+    <dialog id="dlgSobre">
+      <h2 class="dialog-title">Sobre o sistema</h2>
+      <p class="dialog-small">
+        Sistema: Ponto Web — Controle de Horas<br>
+        Empresa / Desenvolvido por: TECLASER<br>
+        Responsável: Kleber Velasco Sanchez<br>
+        Contato: (16) 99413-6309<br>
+        E-mail: kleber@sanchez.eti.br
+      </p>
+
+      <p class="dialog-small">
+        <strong>Ajude no desenvolvimento</strong><br>
+        Use o Pix para contribuir com qualquer valor:
+        <input id="pixCode" class="dialog-input" type="text" readonly
+               value="16994136309" />
+        <button class="btn small" id="btnCopiarPix">📋 Copiar chave Pix</button>
+      </p>
+
+      <div class="dialog-actions">
+        <button class="btn small" id="btnFecharSobre">Fechar</button>
+      </div>
+    </dialog>
+
+    <header>
+      <div class="title">
+        <h1>⏱️ Ponto Web — Controle de Horas</h1>
+        <p>Apontamento rápido (1 clique), lançamentos manuais, abonos/atestados e relatórios — tudo no navegador.</p>
+      </div>
+      <div class="pill">
+        <span>📌 Semana atual:</span>
+        <strong id="weekLabel" class="mono">—</strong>
+        <button class="btn small" id="btnSobre" style="margin-left:8px;">ℹ️ Sobre</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- ESQUERDA: CONTROLE / KPIs / LANÇAMENTO -->
+      <section class="panel">
+        <div class="hd">
+          <h2>📊 Resumo <span class="badge" id="targetBadge">Meta: —</span></h2>
+          <div class="right">
+            <button class="btn small" id="btnExportCSV">⬇️ Exportar CSV</button>
+            <button class="btn small danger" id="btnReset">🧹 Limpar dados</button>
+          </div>
+        </div>
+        <div class="bd">
+          <div class="row">
+            <div class="kpi">
+              <div class="label">Horas trabalhadas (semana)</div>
+              <div class="value mono" id="kpiWorked">00:00</div>
+              <div class="sub">Somente lançamentos do tipo <strong>Trabalho</strong>.</div>
+            </div>
+            <div class="kpi">
+              <div class="label">Justificadas (abono/atestado)</div>
+              <div class="value mono" id="kpiJust">00:00</div>
+              <div class="sub">Lançamentos do tipo <strong>Justificativa</strong>.</div>
+            </div>
+            <div class="kpi">
+              <div class="label">Saldo da semana (meta x total)</div>
+              <div class="value mono" id="kpiBalance">—</div>
+              <div class="sub" id="kpiBalanceSub">Configure sua meta semanal.</div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn primary" id="btnToggleTimer">▶️ Iniciar (1 clique)</button>
+            <button class="btn" id="btnQuickAddToday">➕ +1h hoje</button>
+          </div>
+
+          <div class="hint">
+            <strong>Timer:</strong> clique em <em>Iniciar</em> para começar e clique de novo para <em>Pausar e registrar</em>.
+            O registro vai para <strong>hoje</strong> automaticamente.
+          </div>
+
+          <form class="form" id="formEntry">
+            <div class="twocol">
+              <div class="field">
+                <label for="entryDate">Data</label>
+                <input type="date" id="entryDate" required />
+              </div>
+              <div class="field">
+                <label for="entryType">Tipo</label>
+                <select id="entryType">
+                  <option value="work">Trabalho</option>
+                  <option value="just">Abono / Atestado</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="twocol">
+              <div class="field">
+                <label for="entryHours">Horas (hh:mm)</label>
+                <!-- qualquer minuto -->
+                <input type="time" id="entryHours" step="60" required />
+              </div>
+              <div class="field">
+                <label for="entryDesc">Descrição (opcional)</label>
+                <input type="text" id="entryDesc" placeholder="Ex.: atendimento, projeto X, atestado" />
+              </div>
+            </div>
+
+            <div class="twocol">
+              <div class="field">
+                <label for="justCounts">Justificativa conta para a meta?</label>
+                <select id="justCounts">
+                  <option value="yes">Sim (abono compensa saldo)</option>
+                  <option value="no">Não (apenas registra)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="weeklyTarget">Meta semanal (horas)</label>
+                <input type="number" id="weeklyTarget" step="0.5" min="0" placeholder="Ex.: 40" />
+              </div>
+            </div>
+
+            <div class="footerActions">
+              <button class="btn primary" type="submit">💾 Salvar lançamento</button>
+              <button class="btn" type="button" id="btnOpenSettings">⚙️ Aplicar configurações</button>
+            </div>
+
+            <div class="hint">
+              💡 Você pode usar a meta semanal como <strong>30</strong>, <strong>40</strong>, etc. O sistema calcula o saldo da semana automaticamente.
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- DIREITA: HISTÓRICO / FILTROS -->
+      <aside class="panel">
+        <div class="hd">
+          <h2>🗂️ Histórico</h2>
+          <div class="right">
+            <button class="btn small" id="btnToday">Hoje</button>
+            <button class="btn small" id="btnThisWeek">Semana</button>
+            <button class="btn small" id="btnAll">Tudo</button>
+          </div>
+        </div>
+        <div class="bd">
+          <div class="filters">
+            <div class="twocol">
+              <div class="field">
+                <label for="filterFrom">De</label>
+                <input type="date" id="filterFrom" />
+              </div>
+              <div class="field">
+                <label for="filterTo">Até</label>
+                <input type="date" id="filterTo" />
+              </div>
+            </div>
+            <div class="twocol">
+              <div class="field">
+                <label for="filterType">Filtrar tipo</label>
+                <select id="filterType">
+                  <option value="all">Todos</option>
+                  <option value="work">Trabalho</option>
+                  <option value="just">Abono / Atestado</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="searchText">Buscar</label>
+                <input type="text" id="searchText" placeholder="Descrição / palavras-chave" />
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px;">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Tipo</th>
+                  <th>Horas</th>
+                  <th>Descrição</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="tbody"></tbody>
+            </table>
+
+            <div class="hint" id="emptyHint" style="display:none;">
+              Ainda não há lançamentos nesse filtro.
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  // ====== STORAGE KEYS ======
+  const KEY = "ponto_web_v1";
+  const KEY_SETTINGS = "ponto_web_settings_v1";
+  const KEY_TIMER = "ponto_web_timer_v1";
+
+  // ====== DOM ======
+  const weekLabel = document.getElementById("weekLabel");
+  const targetBadge = document.getElementById("targetBadge");
+
+  const kpiWorked = document.getElementById("kpiWorked");
+  const kpiJust = document.getElementById("kpiJust");
+  const kpiBalance = document.getElementById("kpiBalance");
+  const kpiBalanceSub = document.getElementById("kpiBalanceSub");
+
+  const btnToggleTimer = document.getElementById("btnToggleTimer");
+  const btnQuickAddToday = document.getElementById("btnQuickAddToday");
+  const btnExportCSV = document.getElementById("btnExportCSV");
+  const btnReset = document.getElementById("btnReset");
+
+  const formEntry = document.getElementById("formEntry");
+  const entryDate = document.getElementById("entryDate");
+  const entryType = document.getElementById("entryType");
+  const entryHours = document.getElementById("entryHours");
+  const entryDesc = document.getElementById("entryDesc");
+  const justCounts = document.getElementById("justCounts");
+  const weeklyTarget = document.getElementById("weeklyTarget");
+  const btnOpenSettings = document.getElementById("btnOpenSettings");
+
+  const filterFrom = document.getElementById("filterFrom");
+  const filterTo = document.getElementById("filterTo");
+  const filterType = document.getElementById("filterType");
+  const searchText = document.getElementById("searchText");
+
+  const btnToday = document.getElementById("btnToday");
+  const btnThisWeek = document.getElementById("btnThisWeek");
+  const btnAll = document.getElementById("btnAll");
+
+  const tbody = document.getElementById("tbody");
+  const emptyHint = document.getElementById("emptyHint");
+
+  const toastEl = document.getElementById("toast");
+
+  // MODAIS
+  const dlgBoasVindas = document.getElementById("dlgBoasVindas");
+  const btnFecharBoasVindas = document.getElementById("btnFecharBoasVindas");
+  const dlgSobre = document.getElementById("dlgSobre");
+  const btnSobre = document.getElementById("btnSobre");
+  const btnFecharSobre = document.getElementById("btnFecharSobre");
+  const pixCodeInput = document.getElementById("pixCode");
+  const btnCopiarPix = document.getElementById("btnCopiarPix");
+
+  // ====== HELPERS ======
+  const pad2 = n => String(n).padStart(2,"0");
+  const toISODate = (d) => {
+    const x = new Date(d);
+    const y = x.getFullYear();
+    const m = pad2(x.getMonth()+1);
+    const day = pad2(x.getDate());
+    return `${y}-${m}-${day}`;
+  };
+  const parseISODate = (s) => {
+    const [y,m,d] = s.split("-").map(Number);
+    return new Date(y, m-1, d);
+  };
+  function startOfWeek(date){
+    // Monday-based week
+    const d = new Date(date);
+    const day = d.getDay(); // 0 Sunday ... 6 Saturday
+    const diff = (day === 0 ? -6 : 1 - day); // shift to Monday
+    d.setDate(d.getDate() + diff);
+    d.setHours(0,0,0,0);
+    return d;
+  }
+  function endOfWeek(date){
+    const s = startOfWeek(date);
+    const e = new Date(s);
+    e.setDate(e.getDate()+6);
+    e.setHours(23,59,59,999);
+    return e;
+  }
+  function minutesToHHMM(min){
+    const sign = min < 0 ? "-" : "";
+    const a = Math.abs(min);
+    const hh = Math.floor(a/60);
+    const mm = a % 60;
+    return `${sign}${pad2(hh)}:${pad2(mm)}`;
+  }
+  function hoursToMinutes(timeStr){
+    // espera "HH:MM"
+    if(!timeStr) return 0;
+    const [hh, mm] = timeStr.split(":").map(Number);
+    if(!Number.isFinite(hh) || !Number.isFinite(mm)) return 0;
+    return hh * 60 + mm;
+  }
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(()=>toastEl.classList.remove("show"), 2600);
+  }
+  function uid(){
+    return Math.random().toString(16).slice(2) + Date.now().toString(16);
+  }
+
+  // ====== DATA ======
+  function loadEntries(){
+    try{
+      return JSON.parse(localStorage.getItem(KEY) || "[]");
+    }catch{ return []; }
+  }
+  function saveEntries(entries){
+    localStorage.setItem(KEY, JSON.stringify(entries));
+  }
+  function loadSettings(){
+    try{
+      return JSON.parse(localStorage.getItem(KEY_SETTINGS) || "{}");
+    }catch{ return {}; }
+  }
+  function saveSettings(s){
+    localStorage.setItem(KEY_SETTINGS, JSON.stringify(s));
+  }
+  function loadTimer(){
+    try{
+      return JSON.parse(localStorage.getItem(KEY_TIMER) || "null");
+    }catch{ return null; }
+  }
+  function saveTimer(t){
+    localStorage.setItem(KEY_TIMER, JSON.stringify(t));
+  }
+  function clearTimer(){
+    localStorage.removeItem(KEY_TIMER);
+  }
+
+  // ====== STATE ======
+  let entries = loadEntries();
+  let settings = loadSettings();
+  let timer = loadTimer(); // {running:boolean, startTs:number, dateISO:string}
+
+  // Defaults
+  if(settings.weeklyTarget == null) settings.weeklyTarget = 40;
+  if(settings.justCounts == null) settings.justCounts = "yes";
+
+  // ====== INIT UI ======
+  const todayISO = toISODate(new Date());
+  entryDate.value = todayISO;
+  weeklyTarget.value = settings.weeklyTarget;
+  justCounts.value = settings.justCounts;
+
+  // initial filter: this week
+  const sw = startOfWeek(new Date());
+  const ew = endOfWeek(new Date());
+  filterFrom.value = toISODate(sw);
+  filterTo.value = toISODate(ew);
+
+  updateWeekLabel();
+  renderAll();
+
+  // ====== EVENTS ======
+  btnOpenSettings.addEventListener("click", ()=>{
+    settings.weeklyTarget = Number(weeklyTarget.value || 0);
+    settings.justCounts = justCounts.value;
+    saveSettings(settings);
+    showToast("Configurações aplicadas ✅");
+    renderAll();
+  });
+
+  formEntry.addEventListener("submit", (e)=>{
+    e.preventDefault();
+    const date = entryDate.value;
+    const type = entryType.value;
+    const timeStr = entryHours.value;
+    if(!date || !timeStr){
+      showToast("Informe uma data e horas válidas.");
+      return;
+    }
+    const minutes = hoursToMinutes(timeStr);
+    if(minutes <= 0){
+      showToast("Informe uma duração maior que 00:00.");
+      return;
+    }
+    const desc = (entryDesc.value || "").trim();
+
+    const item = {
+      id: uid(),
+      dateISO: date,
+      type, // work | just
+      minutes,
+      desc,
+      createdAt: Date.now(),
+    };
+    entries.unshift(item);
+    saveEntries(entries);
+
+    entryHours.value = "";
+    entryDesc.value = "";
+    showToast("Lançamento salvo ✅");
+    renderAll();
+  });
+
+  btnQuickAddToday.addEventListener("click", ()=>{
+    const item = {
+      id: uid(),
+      dateISO: toISODate(new Date()),
+      type: "work",
+      minutes: 60,
+      desc: "Ajuste rápido (+1h)",
+      createdAt: Date.now(),
+    };
+    entries.unshift(item);
+    saveEntries(entries);
+    showToast("+1h adicionada hoje ✅");
+    renderAll();
+  });
+
+  btnToggleTimer.addEventListener("click", ()=>{
+    const now = Date.now();
+    const today = toISODate(new Date());
+
+    // If no timer or stopped -> start
+    if(!timer || !timer.running){
+      timer = { running:true, startTs: now, dateISO: today };
+      saveTimer(timer);
+      updateTimerButton();
+      showToast("Timer iniciado ▶️");
+      return;
+    }
+
+    // Stop and register
+    const startTs = timer.startTs;
+    const elapsedMin = Math.max(1, Math.round((now - startTs)/60000)); // at least 1 minute
+    const item = {
+      id: uid(),
+      dateISO: timer.dateISO || today,
+      type: "work",
+      minutes: elapsedMin,
+      desc: "Registro via timer",
+      createdAt: Date.now(),
+    };
+    entries.unshift(item);
+    saveEntries(entries);
+    timer = { running:false, startTs: null, dateISO: today };
+    saveTimer(timer);
+
+    updateTimerButton();
+    showToast(`Timer pausado e registrado: ${minutesToHHMM(elapsedMin)} ✅`);
+    renderAll();
+  });
+
+  btnExportCSV.addEventListener("click", ()=>{
+    const filtered = getFilteredEntries();
+    const csv = toCSV(filtered);
+    downloadFile(`ponto_export_${toISODate(new Date())}.csv`, csv, "text/csv;charset=utf-8;");
+    showToast("CSV gerado ✅");
+  });
+
+  btnReset.addEventListener("click", ()=>{
+    const ok = confirm("Tem certeza que deseja apagar TODOS os dados deste navegador?\n\nIsso não tem como desfazer.");
+    if(!ok) return;
+    localStorage.removeItem(KEY);
+    localStorage.removeItem(KEY_SETTINGS);
+    localStorage.removeItem(KEY_TIMER);
+    entries = [];
+    settings = { weeklyTarget: 40, justCounts: "yes" };
+    timer = null;
+    weeklyTarget.value = settings.weeklyTarget;
+    justCounts.value = settings.justCounts;
+    showToast("Dados apagados 🧹");
+    // reset filters to current week
+    const sw = startOfWeek(new Date());
+    const ew = endOfWeek(new Date());
+    filterFrom.value = toISODate(sw);
+    filterTo.value = toISODate(ew);
+    renderAll();
+  });
+
+  [filterFrom, filterTo, filterType, searchText].forEach(el=>{
+    el.addEventListener("input", ()=> renderAll());
+  });
+
+  btnToday.addEventListener("click", ()=>{
+    const t = new Date();
+    filterFrom.value = toISODate(t);
+    filterTo.value = toISODate(t);
+    renderAll();
+  });
+  btnThisWeek.addEventListener("click", ()=>{
+    const sw = startOfWeek(new Date());
+    const ew = endOfWeek(new Date());
+    filterFrom.value = toISODate(sw);
+    filterTo.value = toISODate(ew);
+    renderAll();
+  });
+  btnAll.addEventListener("click", ()=>{
+    filterFrom.value = "";
+    filterTo.value = "";
+    renderAll();
+  });
+
+  // ====== MODAIS: Boas-vindas / Sobre ======
+  if(dlgBoasVindas){
+    dlgBoasVindas.showModal();
+  }
+  if(btnFecharBoasVindas && dlgBoasVindas){
+    btnFecharBoasVindas.addEventListener("click", ()=>{
+      dlgBoasVindas.close();
+    });
+  }
+
+  if(btnSobre && dlgSobre){
+    btnSobre.addEventListener("click", ()=> dlgSobre.showModal());
+  }
+
+  if(btnFecharSobre && dlgSobre){
+    btnFecharSobre.addEventListener("click", ()=> dlgSobre.close());
+  }
+
+  if(btnCopiarPix && pixCodeInput){
+    btnCopiarPix.addEventListener("click", ()=>{
+      const txt = pixCodeInput.value || "";
+      if(!txt) return;
+      navigator.clipboard.writeText(txt)
+        .then(()=> showToast("Chave Pix copiada ✅"))
+        .catch(()=> showToast("Não foi possível copiar a chave Pix."));
+    });
+  }
+
+  // ====== RENDER ======
+  function updateWeekLabel(){
+    const sw = startOfWeek(new Date());
+    const ew = endOfWeek(new Date());
+    weekLabel.textContent = `${formatBR(sw)} a ${formatBR(ew)}`;
+  }
+  function formatBR(d){
+    const x = new Date(d);
+    return `${pad2(x.getDate())}/${pad2(x.getMonth()+1)}/${x.getFullYear()}`;
+  }
+
+  function updateTimerButton(){
+    if(timer && timer.running){
+      btnToggleTimer.textContent = "⏸️ Pausar e registrar";
+      btnToggleTimer.classList.add("danger");
+      btnToggleTimer.classList.remove("primary");
+    }else{
+      btnToggleTimer.textContent = "▶️ Iniciar (1 clique)";
+      btnToggleTimer.classList.add("primary");
+      btnToggleTimer.classList.remove("danger");
+    }
+  }
+
+  function renderAll(){
+    updateTimerButton();
+    renderKPIs();
+    renderTable();
+  }
+
+  function getWeekEntries(whenDate){
+    const sw = startOfWeek(whenDate);
+    const ew = endOfWeek(whenDate);
+    const from = sw.getTime();
+    const to = ew.getTime();
+    return entries.filter(e=>{
+      const t = parseISODate(e.dateISO).getTime();
+      return t >= from && t <= to;
+    });
+  }
+
+  function renderKPIs(){
+    const weekEntries = getWeekEntries(new Date());
+
+    const workedMin = sumMinutes(weekEntries.filter(e=>e.type==="work"));
+    const justMin = sumMinutes(weekEntries.filter(e=>e.type==="just"));
+
+    kpiWorked.textContent = minutesToHHMM(workedMin);
+    kpiJust.textContent = minutesToHHMM(justMin);
+
+    const targetH = Number(settings.weeklyTarget || 0);
+    const targetMin = Math.round(targetH * 60);
+
+    targetBadge.textContent = `Meta: ${targetH || 0}h/sem`;
+    weeklyTarget.value = targetH || 0;
+
+    const justCompensates = settings.justCounts === "yes";
+    const totalForBalance = workedMin + (justCompensates ? justMin : 0);
+
+    if(targetMin <= 0){
+      kpiBalance.textContent = "—";
+      kpiBalance.className = "value mono";
+      kpiBalanceSub.textContent = "Defina a meta semanal para calcular o saldo.";
+      return;
+    }
+
+    const diff = totalForBalance - targetMin; // positive or negative
+    kpiBalance.textContent = minutesToHHMM(diff);
+
+    kpiBalance.className = "value mono " + (diff>0 ? "good" : diff<0 ? "bad" : "warn");
+
+    const justHint = justCompensates ? "Justificativas estão compensando a meta." : "Justificativas não compensam a meta.";
+    kpiBalanceSub.textContent = `${justHint} (Meta ${targetH}h — total considerado ${minutesToHHMM(totalForBalance)}).`;
+  }
+
+  function sumMinutes(list){
+    return list.reduce((acc,x)=> acc + (x.minutes||0), 0);
+  }
+
+  function getFilteredEntries(){
+    const fFrom = filterFrom.value ? parseISODate(filterFrom.value).getTime() : null;
+    const fTo = filterTo.value ? parseISODate(filterTo.value).getTime() : null;
+
+    const type = filterType.value;
+    const q = (searchText.value || "").trim().toLowerCase();
+
+    return entries.filter(e=>{
+      const t = parseISODate(e.dateISO).getTime();
+      if(fFrom != null && t < fFrom) return false;
+      if(fTo != null){
+        // inclusive end day
+        const end = new Date(parseISODate(filterTo.value));
+        end.setHours(23,59,59,999);
+        if(t > end.getTime()) return false;
+      }
+      if(type !== "all" && e.type !== type) return false;
+      if(q){
+        const hay = `${e.dateISO} ${e.desc||""}`.toLowerCase();
+        if(!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderTable(){
+    const list = getFilteredEntries();
+
+    tbody.innerHTML = "";
+    emptyHint.style.display = list.length ? "none" : "block";
+
+    for(const e of list){
+      const tr = document.createElement("tr");
+      tr.className = "tr";
+
+      const dateTd = document.createElement("td");
+      dateTd.innerHTML = `<div class="mono">${formatBR(parseISODate(e.dateISO))}</div><div class="muted" style="font-size:11px;margin-top:4px;">${e.dateISO}</div>`;
+
+      const typeTd = document.createElement("td");
+      const chip = document.createElement("span");
+      chip.className = "chip " + (e.type==="work" ? "work" : "just");
+      chip.textContent = (e.type==="work" ? "Trabalho" : "Justificativa");
+      typeTd.appendChild(chip);
+
+      const hTd = document.createElement("td");
+      hTd.innerHTML = `<strong class="mono">${minutesToHHMM(e.minutes||0)}</strong>`;
+
+      const dTd = document.createElement("td");
+      dTd.textContent = e.desc || "—";
+      dTd.className = "muted";
+
+      const actTd = document.createElement("td");
+      actTd.className = "right";
+      const del = document.createElement("button");
+      del.className = "btn small danger";
+      del.textContent = "Excluir";
+      del.addEventListener("click", ()=>{
+        const ok = confirm("Excluir este lançamento?");
+        if(!ok) return;
+        entries = entries.filter(x=>x.id !== e.id);
+        saveEntries(entries);
+        showToast("Lançamento excluído 🗑️");
+        renderAll();
+      });
+      actTd.appendChild(del);
+
+      tr.appendChild(dateTd);
+      tr.appendChild(typeTd);
+      tr.appendChild(hTd);
+      tr.appendChild(dTd);
+      tr.appendChild(actTd);
+
+      tbody.appendChild(tr);
+    }
+  }
+
+  // ====== CSV ======
+  function toCSV(list){
+    const header = ["data_iso","data_br","tipo","minutos","hhmm","descricao"];
+    const rows = list.map(e=>{
+      const dbr = formatBR(parseISODate(e.dateISO));
+      const tipo = e.type==="work" ? "Trabalho" : "Justificativa";
+      const mins = e.minutes||0;
+      const hhmm = minutesToHHMM(mins);
+      const desc = (e.desc||"").replaceAll('"','""');
+      return [`"${e.dateISO}"`, `"${dbr}"`, `"${tipo}"`, mins, `"${hhmm}"`, `"${desc}"`].join(",");
+    });
+    return header.join(",") + "\n" + rows.join("\n");
+  }
+  function downloadFile(filename, content, mime){
+    const blob = new Blob([content]);
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url), 6000);
+  }
+
+  // ====== timer state on load ======
+  updateTimerButton();
+
+})();
+</script>
+</body>
+</html>
