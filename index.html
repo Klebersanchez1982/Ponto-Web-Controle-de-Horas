@@ -7,7 +7,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-
   <style>
     :root{
       --bg:#0b1220;
@@ -110,7 +109,6 @@
     .value.good{ color:var(--ok); }
     .value.bad{ color:var(--danger); }
     .value.warn{ color:var(--warn); }
-
     .actions{
       display:grid;
       grid-template-columns: 1fr 1fr;
@@ -118,7 +116,6 @@
       margin-top:12px;
     }
     @media (max-width:520px){ .actions{ grid-template-columns:1fr; } }
-
     button, input, select, textarea{
       font-family:inherit;
       color:inherit;
@@ -144,7 +141,6 @@
       background: rgba(251,113,133,.12);
     }
     .btn.small{ padding:8px 10px; border-radius:12px; font-size:12px; }
-
     .form{
       margin-top:14px;
       border-top:1px dashed rgba(255,255,255,.12);
@@ -168,7 +164,6 @@
       display:grid; grid-template-columns:1fr 1fr; gap:10px;
     }
     @media (max-width:520px){ .twocol{ grid-template-columns:1fr; } }
-
     .table{
       width:100%;
       border-collapse:separate;
@@ -207,7 +202,6 @@
     .chip.work{ border-color: rgba(52,211,153,.26); background: rgba(52,211,153,.10); }
     .chip.just{ border-color: rgba(251,191,36,.26); background: rgba(251,191,36,.10); }
     .chip.neg{ border-color: rgba(251,113,133,.30); background: rgba(251,113,133,.12); }
-
     .muted{ color:var(--muted); }
     .right{
       display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap;
@@ -237,7 +231,27 @@
     .toast.show{ display:block; }
     .mono{ font-variant-numeric: tabular-nums; }
 
-    /* MODAIS */
+    .month-total {
+      background: rgba(52,211,153,.12);
+      border: 1px solid rgba(52,211,153,.30);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+    }
+    .month-total .label {
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .month-total .value {
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: 0.4px;
+    }
+
     dialog {
       border-radius: 14px;
       border: 1px solid var(--line);
@@ -276,11 +290,8 @@
     }
   </style>
 </head>
-
 <body>
   <div class="wrap">
-
-    <!-- Modais -->
     <dialog id="dlgBoasVindas">
       <h2 class="dialog-title">Bem-vindo ao Ponto Web</h2>
       <p class="dialog-small">
@@ -291,7 +302,6 @@
         <button class="btn small primary" id="btnFecharBoasVindas">OK, vamos começar</button>
       </div>
     </dialog>
-
     <dialog id="dlgSobre">
       <h2 class="dialog-title">Sobre o sistema</h2>
       <p class="dialog-small">
@@ -301,15 +311,12 @@
         Contato: (16) 99413-6309<br>
         E-mail: kleber@sanchez.eti.br
       </p>
-
       <p class="dialog-small">
         <strong>Ajude no desenvolvimento</strong><br>
         Use o Pix para contribuir com qualquer valor:
-        <input id="pixCode" class="dialog-input" type="text" readonly
-               value="16994136309" />
+        <input id="pixCode" class="dialog-input" type="text" readonly value="16994136309" />
         <button class="btn small" id="btnCopiarPix">📋 Copiar chave Pix</button>
       </p>
-
       <div class="dialog-actions">
         <button class="btn small" id="btnFecharSobre">Fechar</button>
       </div>
@@ -328,7 +335,6 @@
     </header>
 
     <div class="grid">
-      <!-- ESQUERDA: CONTROLE / KPIs / LANÇAMENTO -->
       <section class="panel">
         <div class="hd">
           <h2>📊 Resumo <span class="badge" id="targetBadge">Meta: —</span></h2>
@@ -355,17 +361,14 @@
               <div class="sub" id="kpiBalanceSub">Configure sua meta semanal.</div>
             </div>
           </div>
-
           <div class="actions">
             <button class="btn primary" id="btnToggleTimer">▶️ Iniciar (1 clique)</button>
             <button class="btn" id="btnQuickAddToday">➕ +1h hoje</button>
           </div>
-
           <div class="hint">
             <strong>Timer:</strong> clique em <em>Iniciar</em> para começar e clique de novo para <em>Pausar e registrar</em>.
             O registro vai para <strong>hoje</strong> automaticamente.
           </div>
-
           <form class="form" id="formEntry">
             <div class="twocol">
               <div class="field">
@@ -380,11 +383,9 @@
                 </select>
               </div>
             </div>
-
             <div class="twocol">
               <div class="field">
                 <label for="entryHours">Horas (hh:mm)</label>
-                <!-- qualquer minuto -->
                 <input type="time" id="entryHours" step="60" required />
               </div>
               <div class="field">
@@ -392,7 +393,6 @@
                 <input type="text" id="entryDesc" placeholder="Ex.: atendimento, projeto X, atestado" />
               </div>
             </div>
-
             <div class="twocol">
               <div class="field">
                 <label for="justCounts">Justificativa conta para a meta?</label>
@@ -406,12 +406,10 @@
                 <input type="number" id="weeklyTarget" step="0.5" min="0" placeholder="Ex.: 40" />
               </div>
             </div>
-
             <div class="footerActions">
               <button class="btn primary" type="submit">💾 Salvar lançamento</button>
               <button class="btn" type="button" id="btnOpenSettings">⚙️ Aplicar configurações</button>
             </div>
-
             <div class="hint">
               💡 Você pode usar a meta semanal como <strong>30</strong>, <strong>40</strong>, etc. O sistema calcula o saldo da semana automaticamente.
             </div>
@@ -419,11 +417,11 @@
         </div>
       </section>
 
-      <!-- DIREITA: HISTÓRICO / FILTROS -->
       <aside class="panel">
         <div class="hd">
           <h2>🗂️ Histórico</h2>
           <div class="right">
+            <button class="btn small" id="btnImportCSV">⬆️ Importar CSV</button>
             <button class="btn small" id="btnToday">Hoje</button>
             <button class="btn small" id="btnThisWeek">Semana</button>
             <button class="btn small" id="btnAll">Tudo</button>
@@ -457,6 +455,11 @@
             </div>
           </div>
 
+          <div id="monthTotalContainer" class="month-total" style="display:none;">
+            <span class="label">Horas trabalhadas no período filtrado:</span>
+            <strong id="monthTotalValue" class="value mono">00:00</strong>
+          </div>
+
           <div style="margin-top:14px;">
             <table class="table">
               <thead>
@@ -470,7 +473,6 @@
               </thead>
               <tbody id="tbody"></tbody>
             </table>
-
             <div class="hint" id="emptyHint" style="display:none;">
               Ainda não há lançamentos nesse filtro.
             </div>
@@ -482,77 +484,69 @@
 
   <div class="toast" id="toast"></div>
 
+  <!-- Input oculto para selecionar arquivo -->
+  <input type="file" id="fileInput" accept=".csv" style="display:none;" />
+
 <script>
 (function(){
-  // ====== STORAGE KEYS ======
   const KEY = "ponto_web_v1";
   const KEY_SETTINGS = "ponto_web_settings_v1";
   const KEY_TIMER = "ponto_web_timer_v1";
 
-  // ====== DOM ======
-  const weekLabel = document.getElementById("weekLabel");
-  const targetBadge = document.getElementById("targetBadge");
+  const weekLabel         = document.getElementById("weekLabel");
+  const targetBadge       = document.getElementById("targetBadge");
+  const kpiWorked         = document.getElementById("kpiWorked");
+  const kpiJust           = document.getElementById("kpiJust");
+  const kpiBalance        = document.getElementById("kpiBalance");
+  const kpiBalanceSub     = document.getElementById("kpiBalanceSub");
+  const btnToggleTimer    = document.getElementById("btnToggleTimer");
+  const btnQuickAddToday  = document.getElementById("btnQuickAddToday");
+  const btnExportCSV      = document.getElementById("btnExportCSV");
+  const btnImportCSV      = document.getElementById("btnImportCSV");
+  const fileInput         = document.getElementById("fileInput");
+  const btnReset          = document.getElementById("btnReset");
+  const formEntry         = document.getElementById("formEntry");
+  const entryDate         = document.getElementById("entryDate");
+  const entryType         = document.getElementById("entryType");
+  const entryHours        = document.getElementById("entryHours");
+  const entryDesc         = document.getElementById("entryDesc");
+  const justCounts        = document.getElementById("justCounts");
+  const weeklyTarget      = document.getElementById("weeklyTarget");
+  const btnOpenSettings   = document.getElementById("btnOpenSettings");
+  const filterFrom        = document.getElementById("filterFrom");
+  const filterTo          = document.getElementById("filterTo");
+  const filterType        = document.getElementById("filterType");
+  const searchText        = document.getElementById("searchText");
+  const btnToday          = document.getElementById("btnToday");
+  const btnThisWeek       = document.getElementById("btnThisWeek");
+  const btnAll            = document.getElementById("btnAll");
+  const tbody             = document.getElementById("tbody");
+  const emptyHint         = document.getElementById("emptyHint");
+  const toastEl           = document.getElementById("toast");
+  const monthTotalContainer = document.getElementById("monthTotalContainer");
+  const monthTotalValue   = document.getElementById("monthTotalValue");
 
-  const kpiWorked = document.getElementById("kpiWorked");
-  const kpiJust = document.getElementById("kpiJust");
-  const kpiBalance = document.getElementById("kpiBalance");
-  const kpiBalanceSub = document.getElementById("kpiBalanceSub");
-
-  const btnToggleTimer = document.getElementById("btnToggleTimer");
-  const btnQuickAddToday = document.getElementById("btnQuickAddToday");
-  const btnExportCSV = document.getElementById("btnExportCSV");
-  const btnReset = document.getElementById("btnReset");
-
-  const formEntry = document.getElementById("formEntry");
-  const entryDate = document.getElementById("entryDate");
-  const entryType = document.getElementById("entryType");
-  const entryHours = document.getElementById("entryHours");
-  const entryDesc = document.getElementById("entryDesc");
-  const justCounts = document.getElementById("justCounts");
-  const weeklyTarget = document.getElementById("weeklyTarget");
-  const btnOpenSettings = document.getElementById("btnOpenSettings");
-
-  const filterFrom = document.getElementById("filterFrom");
-  const filterTo = document.getElementById("filterTo");
-  const filterType = document.getElementById("filterType");
-  const searchText = document.getElementById("searchText");
-
-  const btnToday = document.getElementById("btnToday");
-  const btnThisWeek = document.getElementById("btnThisWeek");
-  const btnAll = document.getElementById("btnAll");
-
-  const tbody = document.getElementById("tbody");
-  const emptyHint = document.getElementById("emptyHint");
-
-  const toastEl = document.getElementById("toast");
-
-  // MODAIS
-  const dlgBoasVindas = document.getElementById("dlgBoasVindas");
+  const dlgBoasVindas     = document.getElementById("dlgBoasVindas");
   const btnFecharBoasVindas = document.getElementById("btnFecharBoasVindas");
-  const dlgSobre = document.getElementById("dlgSobre");
-  const btnSobre = document.getElementById("btnSobre");
-  const btnFecharSobre = document.getElementById("btnFecharSobre");
-  const pixCodeInput = document.getElementById("pixCode");
-  const btnCopiarPix = document.getElementById("btnCopiarPix");
+  const dlgSobre          = document.getElementById("dlgSobre");
+  const btnSobre          = document.getElementById("btnSobre");
+  const btnFecharSobre    = document.getElementById("btnFecharSobre");
+  const pixCodeInput      = document.getElementById("pixCode");
+  const btnCopiarPix      = document.getElementById("btnCopiarPix");
 
-  // ====== HELPERS ======
   const pad2 = n => String(n).padStart(2,"0");
   const toISODate = (d) => {
     const x = new Date(d);
-    const y = x.getFullYear();
-    const m = pad2(x.getMonth()+1);
-    const day = pad2(x.getDate());
-    return `${y}-${m}-${day}`;
+    return `${x.getFullYear()}-${pad2(x.getMonth()+1)}-${pad2(x.getDate())}`;
   };
   const parseISODate = (s) => {
     const [y,m,d] = s.split("-").map(Number);
     return new Date(y, m-1, d);
   };
   function startOfWeek(date){
-    // Monday-based week
     const d = new Date(date);
-    const day = d.getDay(); // 0 Sunday ... 6 Saturday
-    const diff = (day === 0 ? -6 : 1 - day); // shift to Monday
+    const day = d.getDay();
+    const diff = (day === 0 ? -6 : 1 - day);
     d.setDate(d.getDate() + diff);
     d.setHours(0,0,0,0);
     return d;
@@ -572,7 +566,6 @@
     return `${sign}${pad2(hh)}:${pad2(mm)}`;
   }
   function hoursToMinutes(timeStr){
-    // espera "HH:MM"
     if(!timeStr) return 0;
     const [hh, mm] = timeStr.split(":").map(Number);
     if(!Number.isFinite(hh) || !Number.isFinite(mm)) return 0;
@@ -582,57 +575,31 @@
     toastEl.textContent = msg;
     toastEl.classList.add("show");
     clearTimeout(showToast._t);
-    showToast._t = setTimeout(()=>toastEl.classList.remove("show"), 2600);
+    showToast._t = setTimeout(()=>toastEl.classList.remove("show"), 3200);
   }
   function uid(){
     return Math.random().toString(16).slice(2) + Date.now().toString(16);
   }
 
-  // ====== DATA ======
-  function loadEntries(){
-    try{
-      return JSON.parse(localStorage.getItem(KEY) || "[]");
-    }catch{ return []; }
-  }
-  function saveEntries(entries){
-    localStorage.setItem(KEY, JSON.stringify(entries));
-  }
-  function loadSettings(){
-    try{
-      return JSON.parse(localStorage.getItem(KEY_SETTINGS) || "{}");
-    }catch{ return {}; }
-  }
-  function saveSettings(s){
-    localStorage.setItem(KEY_SETTINGS, JSON.stringify(s));
-  }
-  function loadTimer(){
-    try{
-      return JSON.parse(localStorage.getItem(KEY_TIMER) || "null");
-    }catch{ return null; }
-  }
-  function saveTimer(t){
-    localStorage.setItem(KEY_TIMER, JSON.stringify(t));
-  }
-  function clearTimer(){
-    localStorage.removeItem(KEY_TIMER);
-  }
+  function loadEntries(){ try{ return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch{ return []; } }
+  function saveEntries(entries){ localStorage.setItem(KEY, JSON.stringify(entries)); }
+  function loadSettings(){ try{ return JSON.parse(localStorage.getItem(KEY_SETTINGS) || "{}"); } catch{ return {}; } }
+  function saveSettings(s){ localStorage.setItem(KEY_SETTINGS, JSON.stringify(s)); }
+  function loadTimer(){ try{ return JSON.parse(localStorage.getItem(KEY_TIMER) || "null"); } catch{ return null; } }
+  function saveTimer(t){ localStorage.setItem(KEY_TIMER, JSON.stringify(t)); }
 
-  // ====== STATE ======
   let entries = loadEntries();
   let settings = loadSettings();
-  let timer = loadTimer(); // {running:boolean, startTs:number, dateISO:string}
+  let timer = loadTimer();
 
-  // Defaults
   if(settings.weeklyTarget == null) settings.weeklyTarget = 40;
   if(settings.justCounts == null) settings.justCounts = "yes";
 
-  // ====== INIT UI ======
   const todayISO = toISODate(new Date());
   entryDate.value = todayISO;
   weeklyTarget.value = settings.weeklyTarget;
   justCounts.value = settings.justCounts;
 
-  // initial filter: this week
   const sw = startOfWeek(new Date());
   const ew = endOfWeek(new Date());
   filterFrom.value = toISODate(sw);
@@ -641,7 +608,93 @@
   updateWeekLabel();
   renderAll();
 
-  // ====== EVENTS ======
+  // ───────────────────────────────────────────────────────────────
+  // IMPORT CSV
+  // ───────────────────────────────────────────────────────────────
+  btnImportCSV.addEventListener("click", () => {
+    fileInput.value = "";
+    fileInput.click();
+  });
+
+  fileInput.addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const text = event.target.result;
+      const lines = text.split(/\r?\n/);
+      if (lines.length < 2) {
+        showToast("Arquivo CSV vazio ou inválido.");
+        return;
+      }
+
+      const imported = [];
+      let skipped = 0;
+      const existingKeys = new Set(entries.map(e => `${e.dateISO}|${e.minutes}|${e.desc||""}`));
+
+      // Pular cabeçalho (linha 0)
+      for (let i = 1; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (!line) continue;
+
+        // CSV simples (sem aspas complexas por enquanto)
+        const cols = line.split(",").map(c => c.trim().replace(/^"|"$/g, ""));
+
+        if (cols.length < 4) {
+          skipped++;
+          continue;
+        }
+
+        const dateISO  = cols[0];
+        const tipoStr  = cols[2]?.toLowerCase();
+        const minutos  = Number(cols[3]);
+        const desc     = cols[5] || "";
+
+        if (!dateISO.match(/^\d{4}-\d{2}-\d{2}$/) ||
+            isNaN(minutos) || minutos <= 0 ||
+            !["trabalho", "justificativa"].includes(tipoStr)) {
+          skipped++;
+          continue;
+        }
+
+        const type = tipoStr === "trabalho" ? "work" : "just";
+        const key = `${dateISO}|${minutos}|${desc}`;
+
+        if (existingKeys.has(key)) {
+          skipped++;
+          continue;
+        }
+
+        imported.push({
+          id: uid(),
+          dateISO,
+          type,
+          minutes: minutos,
+          desc,
+          createdAt: Date.now()
+        });
+        existingKeys.add(key);
+      }
+
+      if (imported.length > 0) {
+        entries = [...imported, ...entries];
+        saveEntries(entries);
+        showToast(`Importados ${imported.length} registros com sucesso!`);
+        renderAll();
+      } else {
+        showToast(`Nenhum registro novo importado.${skipped > 0 ? ` (${skipped} ignorados)` : ""}`);
+      }
+    };
+
+    reader.onerror = () => showToast("Erro ao ler o arquivo CSV.");
+    reader.readAsText(file);
+  });
+
+  // ───────────────────────────────────────────────────────────────
+  // Eventos existentes (mantidos iguais)
+  // ───────────────────────────────────────────────────────────────
+
   btnOpenSettings.addEventListener("click", ()=>{
     settings.weeklyTarget = Number(weeklyTarget.value || 0);
     settings.justCounts = justCounts.value;
@@ -665,18 +718,16 @@
       return;
     }
     const desc = (entryDesc.value || "").trim();
-
     const item = {
       id: uid(),
       dateISO: date,
-      type, // work | just
+      type,
       minutes,
       desc,
       createdAt: Date.now(),
     };
     entries.unshift(item);
     saveEntries(entries);
-
     entryHours.value = "";
     entryDesc.value = "";
     showToast("Lançamento salvo ✅");
@@ -701,8 +752,6 @@
   btnToggleTimer.addEventListener("click", ()=>{
     const now = Date.now();
     const today = toISODate(new Date());
-
-    // If no timer or stopped -> start
     if(!timer || !timer.running){
       timer = { running:true, startTs: now, dateISO: today };
       saveTimer(timer);
@@ -710,10 +759,8 @@
       showToast("Timer iniciado ▶️");
       return;
     }
-
-    // Stop and register
     const startTs = timer.startTs;
-    const elapsedMin = Math.max(1, Math.round((now - startTs)/60000)); // at least 1 minute
+    const elapsedMin = Math.max(1, Math.round((now - startTs)/60000));
     const item = {
       id: uid(),
       dateISO: timer.dateISO || today,
@@ -726,7 +773,6 @@
     saveEntries(entries);
     timer = { running:false, startTs: null, dateISO: today };
     saveTimer(timer);
-
     updateTimerButton();
     showToast(`Timer pausado e registrado: ${minutesToHHMM(elapsedMin)} ✅`);
     renderAll();
@@ -751,7 +797,6 @@
     weeklyTarget.value = settings.weeklyTarget;
     justCounts.value = settings.justCounts;
     showToast("Dados apagados 🧹");
-    // reset filters to current week
     const sw = startOfWeek(new Date());
     const ew = endOfWeek(new Date());
     filterFrom.value = toISODate(sw);
@@ -769,6 +814,7 @@
     filterTo.value = toISODate(t);
     renderAll();
   });
+
   btnThisWeek.addEventListener("click", ()=>{
     const sw = startOfWeek(new Date());
     const ew = endOfWeek(new Date());
@@ -776,30 +822,17 @@
     filterTo.value = toISODate(ew);
     renderAll();
   });
+
   btnAll.addEventListener("click", ()=>{
     filterFrom.value = "";
     filterTo.value = "";
     renderAll();
   });
 
-  // ====== MODAIS: Boas-vindas / Sobre ======
-  if(dlgBoasVindas){
-    dlgBoasVindas.showModal();
-  }
-  if(btnFecharBoasVindas && dlgBoasVindas){
-    btnFecharBoasVindas.addEventListener("click", ()=>{
-      dlgBoasVindas.close();
-    });
-  }
-
-  if(btnSobre && dlgSobre){
-    btnSobre.addEventListener("click", ()=> dlgSobre.showModal());
-  }
-
-  if(btnFecharSobre && dlgSobre){
-    btnFecharSobre.addEventListener("click", ()=> dlgSobre.close());
-  }
-
+  if(dlgBoasVindas) dlgBoasVindas.showModal();
+  if(btnFecharBoasVindas) btnFecharBoasVindas.addEventListener("click", ()=> dlgBoasVindas.close());
+  if(btnSobre) btnSobre.addEventListener("click", ()=> dlgSobre.showModal());
+  if(btnFecharSobre) btnFecharSobre.addEventListener("click", ()=> dlgSobre.close());
   if(btnCopiarPix && pixCodeInput){
     btnCopiarPix.addEventListener("click", ()=>{
       const txt = pixCodeInput.value || "";
@@ -810,12 +843,12 @@
     });
   }
 
-  // ====== RENDER ======
   function updateWeekLabel(){
     const sw = startOfWeek(new Date());
     const ew = endOfWeek(new Date());
     weekLabel.textContent = `${formatBR(sw)} a ${formatBR(ew)}`;
   }
+
   function formatBR(d){
     const x = new Date(d);
     return `${pad2(x.getDate())}/${pad2(x.getMonth()+1)}/${x.getFullYear()}`;
@@ -852,7 +885,6 @@
 
   function renderKPIs(){
     const weekEntries = getWeekEntries(new Date());
-
     const workedMin = sumMinutes(weekEntries.filter(e=>e.type==="work"));
     const justMin = sumMinutes(weekEntries.filter(e=>e.type==="just"));
 
@@ -861,7 +893,6 @@
 
     const targetH = Number(settings.weeklyTarget || 0);
     const targetMin = Math.round(targetH * 60);
-
     targetBadge.textContent = `Meta: ${targetH || 0}h/sem`;
     weeklyTarget.value = targetH || 0;
 
@@ -875,9 +906,8 @@
       return;
     }
 
-    const diff = totalForBalance - targetMin; // positive or negative
+    const diff = totalForBalance - targetMin;
     kpiBalance.textContent = minutesToHHMM(diff);
-
     kpiBalance.className = "value mono " + (diff>0 ? "good" : diff<0 ? "bad" : "warn");
 
     const justHint = justCompensates ? "Justificativas estão compensando a meta." : "Justificativas não compensam a meta.";
@@ -890,16 +920,14 @@
 
   function getFilteredEntries(){
     const fFrom = filterFrom.value ? parseISODate(filterFrom.value).getTime() : null;
-    const fTo = filterTo.value ? parseISODate(filterTo.value).getTime() : null;
-
-    const type = filterType.value;
-    const q = (searchText.value || "").trim().toLowerCase();
+    const fTo   = filterTo.value   ? parseISODate(filterTo.value).getTime()   : null;
+    const type  = filterType.value;
+    const q     = (searchText.value || "").trim().toLowerCase();
 
     return entries.filter(e=>{
       const t = parseISODate(e.dateISO).getTime();
       if(fFrom != null && t < fFrom) return false;
       if(fTo != null){
-        // inclusive end day
         const end = new Date(parseISODate(filterTo.value));
         end.setHours(23,59,59,999);
         if(t > end.getTime()) return false;
@@ -915,6 +943,16 @@
 
   function renderTable(){
     const list = getFilteredEntries();
+
+    const workedMin = sumMinutes(list.filter(e => e.type === "work"));
+    const totalStr = minutesToHHMM(workedMin);
+
+    if (filterFrom.value && filterTo.value) {
+      monthTotalContainer.style.display = "flex";
+      monthTotalValue.textContent = totalStr;
+    } else {
+      monthTotalContainer.style.display = "none";
+    }
 
     tbody.innerHTML = "";
     emptyHint.style.display = list.length ? "none" : "block";
@@ -959,12 +997,10 @@
       tr.appendChild(hTd);
       tr.appendChild(dTd);
       tr.appendChild(actTd);
-
       tbody.appendChild(tr);
     }
   }
 
-  // ====== CSV ======
   function toCSV(list){
     const header = ["data_iso","data_br","tipo","minutos","hhmm","descricao"];
     const rows = list.map(e=>{
@@ -977,8 +1013,9 @@
     });
     return header.join(",") + "\n" + rows.join("\n");
   }
+
   function downloadFile(filename, content, mime){
-    const blob = new Blob([content]);
+    const blob = new Blob([content], {type: mime});
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
@@ -989,9 +1026,7 @@
     setTimeout(()=>URL.revokeObjectURL(url), 6000);
   }
 
-  // ====== timer state on load ======
   updateTimerButton();
-
 })();
 </script>
 </body>
